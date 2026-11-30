@@ -178,12 +178,14 @@ border-bottom: 1px solid #dce3e8;
       padding: 10px;
       background: #ffffff;
       border: 1px solid #e2e2e2;
+      overflow: hidden;
     }
 
     .certificate-image {
       display: block;
       width: 100%;
       height: auto;
+      object-fit: contain;
     }
 
     .certificate-name {
@@ -380,7 +382,7 @@ border-bottom: 1px solid #dce3e8;
         </div>
 
 
-        <!-- ISO 9001 -->
+              <!-- ISO 9001 -->
         <div class="certificate-item">
 
           <div class="certificate-image-wrap">
@@ -401,29 +403,33 @@ border-bottom: 1px solid #dce3e8;
             품질경영시스템
           </div>
 
-          <!-- ISO 37001 -->
-<div class="certificate-item">
+        </div>
 
-  <div class="certificate-image-wrap">
-    <iframe
-      src="ISO37001.png"
-      title="ISO 37001 부패방지경영시스템 인증서"
-      style="width:100%; height:420px; border:none;"
-    ></iframe>
-  </div>
 
-  <div class="certificate-name">
-    ISO 37001
-  </div>
+        <!-- ISO 37001 -->
+        <div class="certificate-item">
 
-  <div class="certificate-description">
-    부패방지경영시스템
-  </div>
-          
+          <div class="certificate-image-wrap">
+
+            <img
+              class="certificate-image"
+              src="ISO37001.png"
+              alt="ISO 37001 부패방지경영시스템 인증서"
+            >
+
+          </div>
+
+          <div class="certificate-name">
+            ISO 37001
+          </div>
+
+          <div class="certificate-description">
+            부패방지경영시스템
+          </div>
+
         </div>
 
       </div>
-
     </section>
 
   </main>
