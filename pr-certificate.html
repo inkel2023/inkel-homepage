@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -77,8 +78,8 @@
       justify-content: center;
       align-items: center;
       gap: 55px;
-     background: #f4f7f9;
-border-bottom: 1px solid #dce3e8;
+      background: #f4f7f9;
+      border-bottom: 1px solid #dce3e8;
     }
 
     .sub-nav a {
@@ -135,17 +136,48 @@ border-bottom: 1px solid #dce3e8;
       background: #dddddd;
     }
 
-    .image-wrap {
-      width: min(1500px, 100%);
+    /* 인증서 3개 배치 */
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1500px;
       margin: 0 auto;
+    }
+
+    .certificate-item {
+      min-width: 0;
       text-align: center;
     }
 
-    .content-image {
+    .certificate-image-wrap {
+      width: 100%;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e2e2;
+      overflow: hidden;
+    }
+
+    .certificate-image {
       display: block;
       width: 100%;
       height: auto;
-      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .certificate-name {
+      margin-top: 18px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    .certificate-description {
+      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #666666;
     }
 
     footer {
@@ -158,6 +190,15 @@ border-bottom: 1px solid #dce3e8;
       font-size: 12px;
     }
 
+    /* 태블릿 */
+    @media (max-width: 1000px) {
+      .certificate-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+      }
+    }
+
+    /* 모바일 */
     @media (max-width: 768px) {
 
       header {
@@ -194,20 +235,26 @@ border-bottom: 1px solid #dce3e8;
       }
 
       .content-section {
-        padding: 40px 10px 65px;
+        padding: 40px 15px 65px;
       }
 
       .section-title h2 {
         font-size: 28px;
       }
 
-      .image-wrap {
-        overflow-x: auto;
+      .certificate-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
       }
 
-      .content-image {
-        width: 1200px;
-        max-width: none;
+      .certificate-item {
+        width: 100%;
+        max-width: 550px;
+        margin: 0 auto;
+      }
+
+      .certificate-name {
+        font-size: 18px;
       }
     }
 
@@ -263,13 +310,56 @@ border-bottom: 1px solid #dce3e8;
         <div class="section-title-line"></div>
       </div>
 
-      <div class="image-wrap">
+      <div class="certificate-grid">
 
-        <img
-          class="content-image"
-          src="API936.png"
-          alt="API 936 인증서"
-        >
+        <!-- API 936 -->
+        <div class="certificate-item">
+          <div class="certificate-image-wrap">
+            <img
+              class="certificate-image"
+              src="API936.png"
+              alt="API 936 인증서"
+            >
+          </div>
+          <div class="certificate-name">API 936</div>
+          <div class="certificate-description">
+            내화물 시공 품질관리 전문인력 인증
+          </div>
+        </div>
+
+
+        <!-- 벤처기업확인서 -->
+        <div class="certificate-item">
+          <div class="certificate-image-wrap">
+            <img
+              class="certificate-image"
+              src="벤처기업.png"
+              alt="벤처기업확인서"
+            >
+          </div>
+          <div class="certificate-name">벤처기업확인서</div>
+          <div class="certificate-description">
+            벤처기업 확인
+          </div>
+        </div>
+
+
+        <!-- 경영혁신형 중소기업 확인서 -->
+        <div class="certificate-item">
+          <div class="certificate-image-wrap">
+            <img
+              class="certificate-image"
+              src="메인비즈.png"
+              alt="경영혁신형 중소기업 확인서"
+            >
+          </div>
+          <div class="certificate-name">
+            경영혁신형 중소기업(Main-Biz)
+          </div>
+          <div class="certificate-description">
+            경영혁신형 중소기업 확인
+          </div>
+        </div>
 
       </div>
 
