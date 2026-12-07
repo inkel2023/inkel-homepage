@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>고객문의 | 인켈로재</title>
+  <meta name="description" content="주식회사 인켈로재 고객문의 페이지입니다. 산업용 내화물 해체, 시공 및 보수 관련 문의를 접수합니다.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      color: #222;
+      background: #ffffff;
+    }
+
+    /* 상단 메인 메뉴 */
+    header {
+      width: 100%;
+      height: 90px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4%;
+    }
+
+    .logo {
+      display: block;
+      text-decoration: none;
+    }
+
+    .logo img {
+      display: block;
+      width: 210px;
+      height: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .main-nav a {
+      color: #222;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .main-nav a:hover {
+      color: #183b56;
+    }
+
+    /* 고객지원 타이틀 */
+    .contact-header {
+      width: 100%;
+      background: #183b56;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .contact-header h1 {
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    /* 고객지원 하위 메뉴 */
+    .sub-nav {
+      width: 100%;
+      height: 58px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 55px;
+      background: #f4f7f9;
+      border-bottom: 1px solid #dce3e8;
+    }
+
+    .sub-nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 58px;
+      color: #333;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .sub-nav a:hover {
+      color: #183b56;
+    }
+
+    .sub-nav a.active {
+      color: #183b56;
+      font-weight: 700;
+    }
+
+    .sub-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: #183b56;
+    }
+
+    /* 고객문의 영역 */
+    .inquiry-section {
+      width: 100%;
+      padding: 55px 20px 90px;
+    }
+
+    .section-title {
+      width: min(900px, 100%);
+      margin: 0 auto 45px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .section-title-line {
+      width: 520px;
+      max-width: 100%;
+      height: 1px;
+      margin: 0 auto;
+      background: #dddddd;
+    }
+
+    .inquiry-form {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    .form-row {
+      margin-bottom: 25px;
+    }
+
+    .form-row label {
+      display: block;
+      margin-bottom: 10px;
+      color: #183b56;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .required {
+      color: #c0392b;
+      margin-left: 3px;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #d9dfe3;
+      border-radius: 0;
+      background: #ffffff;
+      color: #222;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-row input {
+      height: 50px;
+    }
+
+    .form-row textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: #183b56;
+    }
+
+    .form-row input::placeholder,
+    .form-row textarea::placeholder {
+      color: #aaaaaa;
+    }
+
+    /* 개인정보 동의 */
+    .privacy-box {
+      margin-top: 35px;
+      padding: 22px;
+      background: #f7f8f9;
+      border: 1px solid #e2e5e8;
+    }
+
+    .privacy-title {
+      margin-bottom: 12px;
+      color: #183b56;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .privacy-text {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .privacy-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .privacy-check input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #183b56;
+    }
+
+    /* 제출 버튼 */
+    .submit-wrap {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .submit-button {
+      width: 220px;
+      height: 55px;
+      border: none;
+      background: #183b56;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-button:hover {
+      background: #244d6c;
+    }
+
+    .submit-button:disabled {
+      background: #888888;
+      cursor: not-allowed;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 22px;
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .form-message.success {
+      display: block;
+      color: #205b37;
+      background: #edf7f0;
+      border: 1px solid #c9e5d1;
+    }
+
+    .form-message.error {
+      display: block;
+      color: #a12b2b;
+      background: #fff1f1;
+      border: 1px solid #efcccc;
+    }
+
+    /* 스팸 방지용 입력란 */
+    .spam-check {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    /* 하단 */
+    footer {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #777;
+      font-size: 12px;
+    }
+
+    /* 모바일 */
+    @media (max-width: 768px) {
+      header {
+        height: 70px;
+        padding: 0 20px;
+      }
+
+      .logo img {
+        width: 145px;
+      }
+
+      .main-nav {
+        gap: 13px;
+      }
+
+      .main-nav a {
+        font-size: 11px;
+      }
+
+      .contact-header h1 {
+        font-size: 29px;
+      }
+
+      .sub-nav {
+        justify-content: flex-start;
+        gap: 25px;
+        padding: 0 15px;
+        overflow-x: auto;
+      }
+
+      .sub-nav a {
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+
+      .inquiry-section {
+        padding: 40px 15px 65px;
+      }
+
+      .section-title {
+        margin-bottom: 35px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .section-title p {
+        font-size: 13px;
+      }
+
+      .form-row {
+        margin-bottom: 21px;
+      }
+
+      .form-row label {
+        font-size: 14px;
+      }
+
+      .form-row input,
+      .form-row textarea {
+        font-size: 14px;
+      }
+
+      .privacy-box {
+        padding: 17px;
+      }
+
+      .privacy-text {
+        font-size: 12px;
+      }
+
+      .privacy-check {
+        font-size: 13px;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 상단 메인 메뉴 -->
+  <header>
+    <a class="logo" href="./">
+      <img src="logo-horizontal.png" alt="인켈로재 로고">
+    </a>
+
+    <nav class="main-nav">
+      <a href="company.html">회사소개</a>
+      <a href="safety-certificate.html">안전경영</a>
+      <a href="pr-certificate.html">사업역량</a>
+      <a href="inquiry.html">고객지원</a>
+    </nav>
+  </header>
+
+  <!-- 고객지원 타이틀 -->
+  <section class="contact-header">
+    <h1>고객지원</h1>
+  </section>
+
+  <!-- 고객지원 하위 메뉴 -->
+  <nav class="sub-nav">
+    <a href="inquiry.html" class="active">고객문의</a>
+    <a href="contact.html">찾아오시는 길</a>
+  </nav>
+
+  <main>
+    <section class="inquiry-section">
+
+      <div class="section-title">
+        <h2>고객문의</h2>
+        <p>
+          인켈로재에 문의하실 내용을 작성해 주시면<br>
+          확인 후 기재하신 이메일로 답변드리겠습니다.
+        </p>
+        <div class="section-title-line"></div>
+      </div>
+
+      <form
+        class="inquiry-form"
+        id="inquiryForm"
+        action="https://formspree.io/f/xaejykbg"
+        method="POST"
+      >
+
+        <input type="hidden" name="_subject" value="[인켈로재] 홈페이지 고객문의">
+
+        <!-- 스팸 방지 -->
+        <div class="spam-check" aria-hidden="true">
+          <label>
+            이 항목은 비워두세요
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="company">회사명<span class="required">*</span></label>
+          <input
+            type="text"
+            id="company"
+            name="회사명"
+            placeholder="회사명을 입력해 주세요."
+            autocomplete="organization"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label for="name">담당자명<span class="required">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="담당자명"
+            placeholder="담당자명을 입력해 주세요."
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label for="phone">연락처<span class="required">*</span></label>
+          <input
+            type="tel"
+            id="phone"
+            name="연락처"
+            placeholder="연락 가능한 전화번호를 입력해 주세요."
+            autocomplete="tel"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label for="email">이메일<span class="required">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="이메일"
+            placeholder="답변받으실 이메일 주소를 입력해 주세요."
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label for="message">문의 내용<span class="required">*</span></label>
+          <textarea
+            id="message"
+            name="문의내용"
+            placeholder="문의하실 내용을 자유롭게 작성해 주세요."
+            required
+          ></textarea>
+        </div>
+
+        <!-- 개인정보 수집 및 이용 동의 -->
+        <div class="privacy-box">
+          <div class="privacy-title">개인정보 수집 및 이용 안내</div>
+
+          <div class="privacy-text">
+            수집 목적: 고객 문의 접수 및 답변<br>
+            수집 항목: 회사명, 담당자명, 연락처, 이메일, 문의 내용<br>
+            보유 및 이용 기간: 문의 처리 목적 달성 후 지체 없이 파기합니다.
+            단, 관계 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관합니다.
+          </div>
+
+          <label class="privacy-check">
+            <input type="checkbox" name="개인정보수집동의" value="동의" required>
+            <span>개인정보 수집 및 이용에 동의합니다. (필수)</span>
+          </label>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="submit-button" id="submitButton">
+            문의 접수하기
+          </button>
+
+          <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © INKEL FURNACE. All Rights Reserved.
+  </footer>
+
+  <script>
+    const inquiryForm = document.getElementById("inquiryForm");
+    const submitButton = document.getElementById("submitButton");
+    const formMessage = document.getElementById("formMessage");
+
+    inquiryForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (!inquiryForm.reportValidity()) {
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "전송 중입니다...";
+      formMessage.className = "form-message";
+      formMessage.textContent = "";
+
+      try {
+        const response = await fetch(inquiryForm.action, {
+          method: "POST",
+          body: new FormData(inquiryForm),
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (response.ok) {
+          inquiryForm.reset();
+          formMessage.textContent =
+            "문의가 정상적으로 접수되었습니다. 확인 후 이메일로 답변드리겠습니다.";
+          formMessage.className = "form-message success";
+        } else {
+          formMessage.textContent =
+            "문의 접수 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+          formMessage.className = "form-message error";
+        }
+
+      } catch (error) {
+        formMessage.textContent =
+          "전송에 실패했습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.";
+        formMessage.className = "form-message error";
+      }
+
+      submitButton.disabled = false;
+      submitButton.textContent = "문의 접수하기";
+    });
+  </script>
+
+</body>
+</html>
