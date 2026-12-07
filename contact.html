@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>내화물 시공 및 보수 문의 | 인켈로재</title>
-<meta name="description" content="주식회사 인켈로재 고객지원 페이지입니다. 산업용 설비 및 산업용 로 내화물 해체, 시공, 보수 관련 문의와 상담을 안내합니다.">
+  <title>찾아오시는 길 | 인켈로재</title>
+  <meta name="description" content="주식회사 인켈로재의 본사 위치, 주소 및 연락처 안내입니다.">
 
   <style>
     * {
@@ -78,6 +79,51 @@
     .contact-header h1 {
       font-size: 38px;
       font-weight: 700;
+    }
+
+    /* =========================
+       고객지원 하위 메뉴
+    ========================= */
+
+    .sub-nav {
+      width: 100%;
+      height: 58px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 55px;
+      background: #f4f7f9;
+      border-bottom: 1px solid #dce3e8;
+    }
+
+    .sub-nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 58px;
+      color: #333;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .sub-nav a:hover {
+      color: #183b56;
+    }
+
+    .sub-nav a.active {
+      color: #183b56;
+      font-weight: 700;
+    }
+
+    .sub-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: #183b56;
     }
 
     /* =========================
@@ -217,6 +263,18 @@
         font-size: 29px;
       }
 
+      .sub-nav {
+        justify-content: flex-start;
+        gap: 25px;
+        padding: 0 15px;
+        overflow-x: auto;
+      }
+
+      .sub-nav a {
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+
       .location-section {
         padding: 40px 15px 65px;
       }
@@ -271,7 +329,7 @@
       <a href="company.html">회사소개</a>
       <a href="safety-certificate.html">안전경영</a>
       <a href="pr-certificate.html">사업역량</a>
-      <a href="contact.html">고객지원</a>
+      <a href="inquiry.html">고객지원</a>
     </nav>
 
   </header>
@@ -281,6 +339,13 @@
   <section class="contact-header">
     <h1>고객지원</h1>
   </section>
+
+
+  <!-- 고객지원 하위 메뉴 -->
+  <nav class="sub-nav">
+    <a href="inquiry.html">고객문의</a>
+    <a href="contact.html" class="active">찾아오시는 길</a>
+  </nav>
 
 
   <!-- 찾아오시는길 -->
